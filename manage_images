@@ -8,7 +8,7 @@ SCRIPT=$(basename ${0})
 
 # Supported distributions and PostgreSQL versions
 SUPPORTEDDISTROS="rockylinux9 ubuntu24.04 opensuseleap16.0"
-SUPPORTEDPGVERS="13 14 15 16 17 18 19-testing"
+SUPPORTEDPGVERS="13 14 15 16 17 18 19"
 
 # Ignored combinations, will exit without errors so the CI does not fail
 IGNOREDCOMBINATIONS=""
