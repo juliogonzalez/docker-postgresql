@@ -1,17 +1,20 @@
 #!/bin/bash
 BASE_DIR=$(dirname "${0}")
 
+# Supported distros/versions, shared with the Jenkins pipeline library
+source "${BASE_DIR}/postgresql.properties"
+
 LANG=en_EN
 
 # Get script name
 SCRIPT=$(basename ${0})
 
 # Supported distributions and PostgreSQL versions
-SUPPORTEDDISTROS="rockylinux9 ubuntu24.04 opensuseleap16.0"
-SUPPORTEDPGVERS="13 14 15 16 17 18 19"
+SUPPORTEDDISTROS="$(echo ${SUPPORTEDDISTROS}|tr ',' ' ')"
+SUPPORTEDPGVERS="$(echo ${SUPPORTEDPGVERS}|tr ',' ' ')"
 
 # Ignored combinations, will exit without errors so the CI does not fail
-IGNOREDCOMBINATIONS=""
+IGNOREDCOMBINATIONS="$(echo ${IGNOREDCOMBINATIONS}|tr ',' ' ')"
 
 # Parameters for the image
 GID=$(id -G|cut -d' ' -f1)
@@ -191,8 +194,8 @@ else
 fi
 
 for IGNOREDCOMBINATION in ${IGNOREDCOMBINATIONS}; do
-  IGNOREDDISTRO=$(echo ${IGNOREDCOMBINATION}|cut -d'|' -f1)
-  IGNOREDVER=$(echo ${IGNOREDCOMBINATION}|cut -d'|' -f2)
+  IGNOREDDISTRO=$(echo ${IGNOREDCOMBINATION}|cut -d':' -f1)
+  IGNOREDVER=$(echo ${IGNOREDCOMBINATION}|cut -d':' -f2)
   if [ "${IGNOREDDISTRO}" == "${DISTRO}" ] && [ "${IGNOREDVER}" == "${VERSION}" ]; then
     echo "${IGNOREDDISTRO} with PostgreSQL ${IGNOREDVER} is not available"
     exit 0
